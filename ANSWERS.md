@@ -14,7 +14,10 @@ P2: B, because the incorrect filename causes an error
 and the catch block sets the status to error.
 Actually: The page displayed "Could not load the questions.
 
-P3:
+P3: C, because the reducer does not recognize
+the action type 'strat' and throws an error.
+Actually: Uncaught Error: Unknown action: strat
+
 P4:
 P5:
 P6:
