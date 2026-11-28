@@ -6,16 +6,7 @@ function PlayerCard() {
   const [xp, setXp] = useState(0)
   const [badges, setBadges] = useState([])
 
-  function NameField() {
-    return (
-      <input
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="Type your player name"
-        className="w-full rounded-lg border border-stone-300 px-3 py-2"
-      />
-    )
-  }
+  
 
   function giveBonus() {
     for (let i = 0; i < 5; i++) {
@@ -37,7 +28,12 @@ function PlayerCard() {
         Bug hunt · Player card
       </p>
 
-      <NameField />
+      <input
+  value={name}
+  onChange={(e) => setName(e.target.value)}
+  placeholder="Type your player name"
+  className="w-full rounded-lg border border-stone-300 px-3 py-2"
+/>
 
       <p className="mt-3 text-lg">
         <b>{shownName}</b> · {xp} XP
