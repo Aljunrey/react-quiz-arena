@@ -13,14 +13,42 @@ import Timer from './components/Timer.jsx'
 import PlayerCard from './bughunt/PlayerCard.jsx'
 
 function App() {
-  const [state, dispatch] = useReducer(quizReducer, initialState)
-  const { questions, status, index, answer, points, secondsLeft } = state
+  const [state, dispatch] = useReducer(
+    quizReducer,
+    initialState
+  )
 
-  const [scores, setScores] = useLocalStorage('leaderboard', [])
-  const [difficulty, setDifficulty] = useLocalStorage('difficulty', 'normal')
+  const {
+    questions,
+    status,
+    index,
+    answer,
+    points,
+    secondsLeft,
+    lifelineUsed,
+    hiddenOptions,
+  } = state
+
+  const [scores, setScores] = useLocalStorage(
+    'leaderboard',
+    []
+  )
+
+  const [difficulty, setDifficulty] = useLocalStorage(
+    'difficulty',
+    'normal'
+  )
 
   function handleSave(name, points) {
-    setScores([...scores, { id: Date.now(), name, points, difficulty }])
+    setScores([
+      ...scores,
+      {
+        id: Date.now(),
+        name,
+        points,
+        difficulty,
+      },
+    ])
   }
 
   useEffect(() => {
@@ -29,14 +57,24 @@ function App() {
     async function load() {
       try {
         const res = await fetch('/questions.json')
-        if (!res.ok) throw new Error('HTTP ' + res.status)
+
+        if (!res.ok)
+          throw new Error('HTTP ' + res.status)
+
         const data = await res.json()
 
-        if (!ignore)
-          dispatch({ type: 'loaded', questions: data })
+        if (!ignore) {
+          dispatch({
+            type: 'loaded',
+            questions: data,
+          })
+        }
       } catch (err) {
         console.error(err)
-        if (!ignore) dispatch({ type: 'failed' })
+
+        if (!ignore) {
+          dispatch({ type: 'failed' })
+        }
       }
     }
 
@@ -51,6 +89,7 @@ function App() {
     <SettingsContext value={{ difficulty, setDifficulty }}>
       <div className="min-h-screen bg-stone-100 text-stone-800">
         <main className="mx-auto max-w-xl px-6 py-10">
+
           <Header />
           <PlayerCard />
 
@@ -90,6 +129,8 @@ function App() {
                 answer={answer}
                 isLast={index === questions.length - 1}
                 dispatch={dispatch}
+                lifelineUsed={lifelineUsed}
+                hiddenOptions={hiddenOptions}
               />
             </>
           )}
@@ -104,6 +145,7 @@ function App() {
               dispatch={dispatch}
             />
           )}
+
         </main>
       </div>
     </SettingsContext>
