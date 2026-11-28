@@ -9,11 +9,10 @@ function PlayerCard() {
   
 
   function giveBonus() {
-    for (let i = 0; i < 5; i++) {
-      setXp(xp + 1)
-    }
+  for (let i = 0; i < 5; i++) {
+    setXp(x => x + 1)
   }
-
+}
   function addBadge() {
     badges.push('Badge ' + (badges.length + 1))
     setBadges(badges)
