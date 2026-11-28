@@ -1,13 +1,19 @@
 
 # React Quiz Arena: Answers
 
-Name:
-GitHub username:
+Name: Aljunrey M. Mendoza
+GitHub username: Aljunrey
 
 ## Part B · Predict, then run
 
-P1:
-P2:
+P1: B, because StrictMode runs the effect
+an extra time during development.
+Actually: I observed 2 requests for questions.json.
+
+P2: B, because the incorrect filename causes an error
+and the catch block sets the status to error.
+Actually: The page displayed "Could not load the questions.
+
 P3:
 P4:
 P5:
