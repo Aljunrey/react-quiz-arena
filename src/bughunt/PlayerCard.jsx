@@ -14,9 +14,11 @@ function PlayerCard() {
   }
 }
   function addBadge() {
-    badges.push('Badge ' + (badges.length + 1))
-    setBadges(badges)
-  }
+  setBadges(prev => [
+    ...prev,
+    'Badge ' + (prev.length + 1)
+  ])
+}
 
   let shownName = name
   if (shownName === '') shownName = 'Player'
