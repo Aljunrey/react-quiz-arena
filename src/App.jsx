@@ -15,6 +15,7 @@ import PlayerCard from './bughunt/PlayerCard.jsx'
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
   const { questions, status, index, answer, points, secondsLeft } = state
+
   const [scores, setScores] = useLocalStorage('leaderboard', [])
   const [difficulty, setDifficulty] = useLocalStorage('difficulty', 'normal')
 
@@ -30,7 +31,9 @@ function App() {
         const res = await fetch('/questions.json')
         if (!res.ok) throw new Error('HTTP ' + res.status)
         const data = await res.json()
-        if (!ignore) dispatch({ type: 'loaded', questions: data })
+
+        if (!ignore)
+          dispatch({ type: 'loaded', questions: data })
       } catch (err) {
         console.error(err)
         if (!ignore) dispatch({ type: 'failed' })
@@ -38,6 +41,7 @@ function App() {
     }
 
     load()
+
     return () => {
       ignore = true
     }
@@ -50,7 +54,9 @@ function App() {
           <Header />
           <PlayerCard />
 
-          {status === 'loading' && <Message text="Loading questions..." />}
+          {status === 'loading' && (
+            <Message text="Loading questions..." />
+          )}
 
           {status === 'error' && (
             <Message text="Could not load the questions." />
@@ -59,6 +65,7 @@ function App() {
           {status === 'ready' && (
             <StartScreen
               count={questions.length}
+              questions={questions}
               scores={scores}
               dispatch={dispatch}
             />
@@ -66,7 +73,10 @@ function App() {
 
           {status === 'active' && (
             <>
-              <Timer secondsLeft={secondsLeft} dispatch={dispatch} />
+              <Timer
+                secondsLeft={secondsLeft}
+                dispatch={dispatch}
+              />
 
               <Progress
                 index={index}

@@ -19,14 +19,15 @@ export function quizReducer(state, action) {
       return { ...state, status: 'error' }
 
     case 'start':
-      return {
-        ...state,
-        status: 'active',
-        index: 0,
-        answer: null,
-        points: 0,
-        secondsLeft: state.questions.length * action.secondsPerQuestion,
-      }
+  return {
+    ...state,
+    questions: action.questions,
+    status: 'active',
+    index: 0,
+    answer: null,
+    points: 0,
+    secondsLeft: action.questions.length * action.secondsPerQuestion,
+  }
 
     case 'answer': {
       const question = state.questions[state.index]
