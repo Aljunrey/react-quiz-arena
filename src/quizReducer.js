@@ -31,6 +31,15 @@ export function quizReducer(state, action) {
       return { ...state, answer: action.option, points }
     }
 
+    case 'next':
+      if (state.index + 1 === state.questions.length) {
+        return { ...state, status: 'finished' }
+      }
+      return { ...state, index: state.index + 1, answer: null }
+
+    case 'restart':
+      return { ...state, status: 'ready' }
+
     default:
       throw new Error('Unknown action: ' + action.type)
   }

@@ -18,7 +18,12 @@ P3: C, because the reducer does not recognize
 the action type 'strat' and throws an error.
 Actually: Uncaught Error: Unknown action: strat
 
-P4:
+P4: A, because selecting the wrong answer does not add
+points, and the options change color based on the answer.
+Actually: The score remained 0/120. My selected answer
+turned red, the correct answer turned green, and the
+other two options faded.
+
 P5:
 P6:
 P7:
