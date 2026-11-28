@@ -16,6 +16,25 @@ function Question({ question, answer, isLast, dispatch }) {
     if (answer !== null) nextRef.current.focus()
   }, [answer])
 
+useEffect(() => {
+  function handleKeyDown(e) {
+    if (answer !== null) return
+
+    if (['1', '2', '3', '4'].includes(e.key)) {
+      dispatch({
+        type: 'answer',
+        option: Number(e.key) - 1,
+      })
+    }
+  }
+
+  window.addEventListener('keydown', handleKeyDown)
+
+  return () => {
+    window.removeEventListener('keydown', handleKeyDown)
+  }
+}, [answer, dispatch])
+
   let nextLabel = 'Next'
   if (isLast) nextLabel = 'Finish'
 
@@ -41,7 +60,7 @@ function Question({ question, answer, isLast, dispatch }) {
               optionClass(i, answer, question.answer)
             }
           >
-            {option}
+            {i + 1}. {option}
           </button>
         ))}
       </div>
